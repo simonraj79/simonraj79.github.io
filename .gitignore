@@ -1,0 +1,9 @@
+# Private notes, held projects and old drafts. Never publish this folder.
+_private/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log

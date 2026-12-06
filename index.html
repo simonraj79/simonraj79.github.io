@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simon Raj | AI in Education portfolio</title>
+<meta name="description" content="Simon Raj, learning technologist in Singapore. AI tools that give learners more practice and better feedback, each with the thinking behind the design and how it is built.">
+<link rel="canonical" href="https://simonraj79.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131514" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simon Raj">
+<meta property="og:title" content="Simon Raj | AI in Education portfolio">
+<meta property="og:description" content="AI tools that give learners more practice and better feedback, with the teacher still in charge.">
+<meta property="og:url" content="https://simonraj79.github.io/">
+<meta property="og:image" content="https://simonraj79.github.io/media/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simon Raj, AI in Education portfolio: AI tools that give learners more practice and better feedback, with the teacher still in charge.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --paper: #faf7f1;
+    --surface: #ffffff;
+    --ink: #1d1c1a;
+    --ink-2: #55524c;
+    --ink-3: #6a665f;
+    --line: #e4dfd4;
+    --accent: #0e5a5a;
+    --accent-ink: #ffffff;
+    --accent-soft: #e3f0ee;
+    --warn-bg: #fff4d6;
+    --warn-ink: #6b4a00;
+    --warn-line: #ecd590;
+    --t-teach: #0b6b64;
+    --t-lms: #4353b8;
+    --t-skills: #8f5500;
+    --t-agents: #8a3f8f;
+    --t-data: #2f6491;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius: 14px;
+    --wrap: 1120px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #131514;
+      --surface: #1b1e1d;
+      --ink: #ece9e2;
+      --ink-2: #b9b5ac;
+      --ink-3: #9a968d;
+      --line: #2e3230;
+      --accent: #7fd1c8;
+      --accent-ink: #0c1f1e;
+      --accent-soft: #1d3331;
+      --warn-bg: #3a2f10;
+      --warn-ink: #f3dfa0;
+      --warn-line: #5c4a18;
+      --t-teach: #5fcabf;
+      --t-lms: #9aa6f2;
+      --t-skills: #e5a94a;
+      --t-agents: #d18fd6;
+      --t-data: #86b7e0;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+  .eyebrow {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600; margin: 0 0 14px;
+  }
+  .skip {
+    position: absolute; left: 12px; top: -60px; z-index: 10;
+    background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600;
+  }
+  .skip:focus { top: 12px; }
+
+  /* Draft banner (local preview only) */
+  .draft-banner {
+    background: var(--warn-bg); color: var(--warn-ink);
+    border-bottom: 1px solid var(--warn-line);
+    font-size: 0.9rem; padding: 10px 0;
+  }
+  .draft-banner strong { font-weight: 700; }
+
+  /* Header */
+  .site-head { padding: 22px 0; }
+  .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; }
+  .brand { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .nav { display: flex; gap: 6px 22px; flex-wrap: wrap; }
+  .nav a { color: var(--ink-2); text-decoration: none; font-size: 0.95rem; padding: 4px 0; }
+  .nav a:hover { color: var(--ink); text-decoration: underline; }
+
+  /* Hero */
+  .hero { padding: 56px 0 72px; }
+  .hero h1 { font-size: clamp(2.1rem, 5.2vw, 3.6rem); max-width: 24ch; text-wrap: balance; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero p.lede { font-size: 1.15rem; color: var(--ink-2); max-width: 58ch; margin: 26px 0 32px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 0.98rem;
+    text-decoration: none; border: 1.5px solid var(--accent);
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.ghost { color: var(--accent); background: transparent; }
+  .btn:hover { filter: brightness(1.08); }
+
+  /* Approach */
+  .approach { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 44px 0; }
+  .approach .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .approach h2 { font-size: 1.2rem; margin-bottom: 8px; }
+  .approach p { margin: 0; color: var(--ink-2); font-size: 0.98rem; }
+  .approach .num { font-family: var(--serif); color: var(--accent); font-size: 0.95rem; margin-bottom: 10px; display: block; }
+
+  /* Sections */
+  section.block { padding: 72px 0 24px; scroll-margin-top: 8px; }
+  .block > .wrap > h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin-bottom: 12px; }
+  .block .intro { color: var(--ink-2); max-width: 62ch; margin: 0 0 28px; }
+
+  /* Filters */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 30px; }
+  .chip {
+    font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    padding: 9px 15px; border-radius: 999px;
+    background: transparent; color: var(--ink-2); border: 1.5px solid var(--line);
+  }
+  .chip:hover { border-color: var(--ink-3); color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .count { color: var(--ink-3); font-size: 0.9rem; margin: -14px 0 22px; }
+
+  /* Cards */
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column; min-width: 0;
+    --tone: var(--t-teach);
+  }
+  .card[data-theme="lms"] { --tone: var(--t-lms); }
+  .card[data-theme="skills"] { --tone: var(--t-skills); }
+  .card[data-theme="agents"] { --tone: var(--t-agents); }
+  .card[data-theme="data"] { --tone: var(--t-data); }
+  .card.held { border-style: dashed; }
+  .card.compact { border-top: 4px solid var(--tone); }
+
+  .video { position: relative; aspect-ratio: 16 / 9; background: #101312; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video .slot, .video .play {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    color: #f2efe8; text-align: center; padding: 24px; border: 0; font: inherit;
+    background:
+      radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--tone) 55%, transparent), transparent 60%),
+      radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--tone) 30%, transparent), transparent 65%),
+      #131716;
+  }
+  .video .play { cursor: pointer; background-size: cover; background-position: top center; }
+  .video .ring {
+    width: 62px; height: 62px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.75);
+    display: grid; place-items: center; background: rgba(0,0,0,0.25);
+  }
+  .video .ring::after {
+    content: ""; margin-left: 5px;
+    border-left: 17px solid rgba(255,255,255,0.9);
+    border-top: 11px solid transparent; border-bottom: 11px solid transparent;
+  }
+  .video .slot.has-shot { padding: 0; justify-content: flex-end; }
+  .video .slot .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .video .slot.has-shot .slot-note {
+    position: relative; align-self: flex-start; margin: 0 0 12px 12px; padding: 5px 10px; border-radius: 6px;
+    background: rgba(10, 12, 12, 0.78); opacity: 1; font-size: 0.72rem;
+  }
+  .video .slot-title { font-family: var(--serif); font-size: clamp(1.15rem, 2.4vw, 1.5rem); line-height: 1.3; max-width: 22ch; text-wrap: balance; }
+  .video .slot-note { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+
+  .body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  .meta { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--ink-3); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; flex-wrap: wrap; }
+  .meta .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--tone); flex: none; }
+  .meta .sep { opacity: 0.5; }
+  .card h3 { font-size: 1.5rem; text-wrap: balance; }
+  .tagline { margin: 0; color: var(--ink); font-size: 1.02rem; }
+  .pair { display: grid; gap: 12px; margin: 2px 0 0; }
+  .pair dt { font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: var(--tone); margin-bottom: 3px; }
+  .pair dd { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
+  .skills { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+  .skills li { font-size: 0.8rem; padding: 3px 10px; border-radius: 6px; background: var(--accent-soft); color: var(--ink); }
+  .links { display: flex; gap: 6px 18px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; font-weight: 600; font-size: 0.95rem; align-items: center; }
+  .links .muted { color: var(--ink-3); font-weight: 500; }
+  .review {
+    background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line);
+    border-radius: 8px; padding: 9px 12px; font-size: 0.86rem; margin: 0;
+  }
+  .review b { font-weight: 700; }
+  [data-note-slot] .review { margin-top: 22px; }
+
+  /* Story */
+  .story { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 10px; border-top: 2px solid var(--ink); }
+  .story .step { padding: 20px 24px 8px 0; position: relative; }
+  .story .step::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); }
+  .story .year { font-family: var(--serif); font-size: 1.6rem; display: block; margin-bottom: 4px; }
+  .story p { margin: 0; color: var(--ink-2); font-size: 0.98rem; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; margin-top: 22px; }
+  .about p { margin: 0 0 16px; color: var(--ink-2); }
+  .about .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+  .about .panel h3 { font-size: 1.1rem; margin-bottom: 10px; }
+  .about .panel ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 0.95rem; }
+  .about .panel li { margin-bottom: 6px; }
+
+  footer { margin-top: 80px; border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--ink-3); font-size: 0.9rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .cards { grid-template-columns: minmax(0, 1fr); }
+    .approach .grid { grid-template-columns: 1fr; gap: 26px; }
+    .story { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--ink); }
+    .story .step { padding: 0 0 22px 22px; }
+    .story .step::before { top: 8px; left: -8px; }
+    .about { grid-template-columns: 1fr; gap: 28px; }
+    .hero { padding: 32px 0 52px; }
+    section.block { padding-top: 56px; }
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 18px; }
+    .body { padding: 18px 18px 20px; }
+    .card h3 { font-size: 1.35rem; }
+    .btn { width: 100%; justify-content: center; }
+  }
+  @media print {
+    .filters, .cta, .nav, .skip, .draft-banner { display: none; }
+    .cards { grid-template-columns: 1fr; }
+    .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#projects">Skip to the projects</a>
+
+<div class="draft-banner" id="draft-banner" hidden>
+  <div class="wrap"><strong>Local preview with your private notes.</strong> Yellow notes and dashed cards come from <code>_private/draft.js</code>, which is never published. Add <code>?public</code> to the address to see the page as visitors will.</div>
+</div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top">Simon Raj</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#story">Oral Coach story</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/simonraj79" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">AI in Education &middot; Portfolio</p>
+      <h1>AI tools that give learners more practice and better feedback, with the <em>teacher still in charge</em>.</h1>
+      <p class="lede">I am Simon Raj, a learning technologist in Singapore. For each project here I state the problem it solves, the thinking behind the design, and how it is built. Short video walkthroughs will follow.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See the projects</a>
+        <a class="btn ghost" href="https://github.com/simonraj79" rel="noopener">GitHub profile</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="approach" aria-label="How I work">
+    <div class="wrap grid">
+      <div>
+        <span class="num" aria-hidden="true">01</span>
+        <h2>Start from the learning problem</h2>
+        <p>Each tool begins with something a learner or teacher could not easily get before, such as feedback on every spoken practice attempt.</p>
+      </div>
+      <div>
+        <span class="num" aria-hidden="true">02</span>
+        <h2>Keep a person in charge</h2>
+        <p>Where a tool produces a mark or formal feedback, a teacher reviews it before it reaches a student or a gradebook.</p>
+      </div>
+      <div>
+        <span class="num" aria-hidden="true">03</span>
+        <h2>Fit where learning already happens</h2>
+        <p>Where I can, a tool opens inside the course website students already use, so they have no new place to log in.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <p class="eyebrow">Projects</p>
+      <h2>What I have built</h2>
+      <p class="intro">Start with the featured projects. Each card states the problem, the thinking behind the design and how it is built. Where the code is public, the card links to it. The live services are switched off between showings to keep costs down, so the cards show screenshots for now. Short videos will follow.</p>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects by theme"></div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="cards" id="cards"></div>
+      <noscript><p class="intro">The project list needs JavaScript to display. My public code is on <a href="https://github.com/simonraj79">GitHub</a>.</p></noscript>
+    </div>
+  </section>
+
+  <section class="block" id="story">
+    <div class="wrap">
+      <p class="eyebrow">One idea, three years</p>
+      <h2>From Oral Coach to MindfulSpeak</h2>
+      <p class="intro">The longest thread in this portfolio is spoken-English practice. It started as a small prototype and became a product with a teacher dashboard.</p>
+      <div class="story">
+        <div class="step"><span class="year">2023</span><p>Oral Coach begins as a small prototype: a pupil speaks, and the app responds with feedback.</p></div>
+        <div class="step"><span class="year">2024</span><p>Oral Coach is piloted with more than 1,000 students in five schools.</p></div>
+        <div class="step"><span class="year">2026</span><p>MindfulSpeak follows: a full web app for PSLE oral practice, with feedback for pupils and a progress dashboard for teachers. The PSLE is Singapore's national exam at the end of primary school.</p></div>
+      </div>
+      <div data-note-slot="story"></div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h2>Learning design meets engineering</h2>
+      <div class="about">
+        <div>
+          <p>I am a learning technologist working in Singapore higher education. I built these projects in my work with faculty, during the SkillsFuture Career Transition Programme in data science and AI, and in my own time.</p>
+          <p>My interest is the point where learning design meets engineering. I decide what a tool should and should not do for a learner. Then I build it: the rubric, the wording of the feedback, the database, the link to the course website and the deployment.</p>
+          <p>My public code is on <a href="https://github.com/simonraj79" rel="noopener">GitHub</a>.</p>
+          <div data-note-slot="about"></div>
+        </div>
+        <aside class="panel">
+          <h3>What I work with</h3>
+          <ul>
+            <li>Learning design: formative feedback, rubrics, practice design</li>
+            <li>Learning management systems: Blackboard Learn, the LTI 1.3 standard, sending marks back to the gradebook</li>
+            <li>AI engineering: speech, search over documents with citations, multi-agent systems, MCP servers</li>
+            <li>Web and data: Python, FastAPI, React, SvelteKit, PostgreSQL, dbt, BigQuery</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Simon Raj</span>
+    <span>A single static page, hosted on GitHub Pages.</span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   EDIT HERE
+   Everything in this file is public once the site is published,
+   including text that the page does not display. Keep review notes,
+   names of private repos and projects that are not cleared in
+   _private/draft.js, which is never published.
+   ============================================================ */
+const GITHUB_USER = "simonraj79";
+
+const THEMES = [
+  { id: "teach",  label: "Teaching, feedback and assessment" },
+  { id: "lms",    label: "Learning management systems" },
+  { id: "skills", label: "Skills and careers" },
+  { id: "agents", label: "Teaching AI and agents" },
+  { id: "data",   label: "Data and analytics" }
+];
+
+/* Fields per project
+   featured    true for the projects shown first
+   video       YouTube video id once recorded, e.g. "AbCdEfGhIjK", or null
+   loom        Loom share id instead of YouTube, e.g. "0123abcd...", or null
+   poster      real screenshot shown before the video, e.g. "media/kota.jpg", or null
+   panel       short line shown in place of a screenshot on a featured card that has none
+   repo        name of a PUBLIC repository under GITHUB_USER, or null
+   demo        live demo URL, or null
+   groundLabel heading for the rationale; defaults to "Learning science"            */
+const PROJECTS = [
+  {
+    id: "mindfulspeak", featured: true, theme: "teach", context: "My own product",
+    title: "MindfulSpeak",
+    tagline: "Primary 6 pupils practise both parts of the PSLE English oral exam aloud and get feedback after each answer. Their teacher follows each pupil's progress on a dashboard.",
+    ground: "Oral skills improve with frequent, focused practice and specific feedback (deliberate practice, Ericsson et al., 1993). It is hard for one teacher to hear every pupil every week. After each spoken answer the pupil gets feedback organised by a thinking frame such as 5W1H (who, what, when, where, why, how), with measured scores for pronunciation and fluency. Good feedback tells a learner where they are and what to do next (Hattie & Timperley, 2007). The teacher sees each pupil's results and decides what to teach next (Black & Wiliam, 1998).",
+    build: "React and TypeScript front end, Node and Express server, Prisma on PostgreSQL. OpenAI models turn the speech into text and write the feedback, Azure AI Speech scores pronunciation, and teachers sign in with Google.",
+    skills: ["React", "TypeScript", "Node / Express", "Prisma", "PostgreSQL", "Speech-to-text", "Pronunciation scoring", "Role-based access"],
+    repo: null, demo: null, video: null, loom: null, poster: "media/mindfulspeak.jpg"
+  },
+  {
+    id: "kota", featured: true, theme: "lms", context: "Built at NTU",
+    title: "KOTA voice tutor with Blackboard LTI 1.3",
+    tagline: "Students talk through marketing concepts with a voice tutor that opens inside Blackboard. A lecturer reviews each rubric score before it reaches the student or the gradebook.",
+    ground: "Explaining a concept aloud exposes gaps that silent rereading hides (self-explanation, Chi et al., 1994; retrieval practice, Roediger & Karpicke, 2006). Each conversation is scored on five named criteria, so students can see the standard they are aiming for (Sadler, 1989). The feedback says what the student did well and what to do next. Every score is held until the lecturer releases it, so judgement stays with the teacher.",
+    build: "LTI 1.3 is the standard that lets an outside tool open inside Blackboard, the university's course website, and send marks back. The tutor uses the Gemini Live API for real-time speech and draws its answers from the course textbook. It has a Python server (FastAPI), React screens and a PostgreSQL database.",
+    skills: ["LTI 1.3", "Blackboard Learn", "Gemini Live API", "FastAPI", "React", "PostgreSQL", "Real-time audio", "Rubric scoring"],
+    repo: null, demo: null, video: null, loom: null, poster: "media/kota.jpg"
+  },
+  {
+    id: "groundwork", featured: true, theme: "agents", context: "Personal project",
+    title: "Groundwork",
+    tagline: "A study assistant that answers only from the documents you give it, shows a clickable citation for every claim, and can teach in different styles.",
+    ground: "Learners need to be able to check a claim against its source, so every answer carries a citation that opens the passage it came from. When the documents do not cover a question, the assistant says so. Each teaching style applies a named approach, such as asking questions instead of telling, or explaining one idea at a time in plain words. This is scaffolding: support that fits the learner (Wood, Bruner & Ross, 1976).",
+    build: "FastAPI server, React and Vite front end, PostgreSQL, Pinecone vector search with Cohere reranking, models through OpenRouter, Gemini embeddings and Google sign-in. Answer quality is measured with Ragas.",
+    skills: ["Retrieval with citations", "Pinecone", "Reranking", "FastAPI", "React", "PostgreSQL", "Evaluation"],
+    repo: "AgenticRAG", demo: null, video: null, loom: null, poster: "media/groundwork.jpg"
+  },
+  {
+    id: "crewstudio", featured: true, theme: "agents", context: "Personal project",
+    title: "Crew Studio",
+    tagline: "Draw a workflow for a team of AI agents on a canvas, then watch what each agent does as it runs.",
+    ground: "People understand a system better when they build one and watch it behave (learning by building, Papert, 1980). Crew Studio shows the agents' steps as they run, so someone who is not a programmer can connect the design they drew to what happened.",
+    build: "CrewAI agents, FastAPI server, Vue 3 canvas, Google sign-in through Better Auth, PostgreSQL, Pinecone, models through OpenRouter and Langfuse tracing. Each workflow is priced before it runs, and automated tests run on GitHub Actions.",
+    skills: ["CrewAI", "Multi-agent design", "Vue 3", "FastAPI", "Tracing", "Automated tests", "Cost limits"],
+    repo: "multi_agent_crewai_startup_advisor", demo: null, video: null, loom: null, poster: "media/crewstudio.jpg"
+  },
+  {
+    id: "skillbridge", featured: true, theme: "skills", context: "Group project, SkillsFuture course",
+    title: "SkillBridge",
+    tagline: "Pick a job role and SkillBridge shows the most closely related roles in other sectors, with the skills you already share and the skills to build.",
+    ground: "A recommendation is more useful for learning when the person can see why it was made. SkillBridge explains each suggested role through shared and missing skills, which gives the learner a concrete goal to plan around (self-regulated learning, Zimmerman, 2002). It shows related roles. It does not predict whether a career move will succeed.",
+    build: "A scikit-learn logistic regression model ranks pairs of roles from Singapore's SkillsFuture Skills Framework. Text embeddings from sentence-transformers were tested as an added signal. A React app shows the results.",
+    skills: ["scikit-learn", "Logistic regression", "Text embeddings", "Explainable recommendations", "React"],
+    repo: null, demo: null, video: null, loom: null, poster: "media/skillbridge.jpg"
+  },
+  {
+    id: "computational-feedback", featured: true, theme: "teach", context: "Faculty collaboration",
+    title: "ComputationalFeedback",
+    tagline: "Instructors upload students' handwritten scripts and their own teaching materials. The system drafts feedback in the instructor's words, and nothing is published until the instructor approves it.",
+    ground: "Feedback helps only when students can make sense of it and use it (Carless & Boud, 2018). Drafting from the instructor's own model answers, feedback examples and classroom explanations keeps the comments consistent with how that instructor teaches. The approval step keeps accountability with a person.",
+    build: "SvelteKit front end, FastAPI server, PostgreSQL on Supabase. OpenAI models read the handwriting and draft the feedback, searching the instructor's teaching materials as they go. Reports are produced as PDFs.",
+    skills: ["SvelteKit", "FastAPI", "Supabase", "Handwriting recognition", "Retrieval", "Human review before release"],
+    repo: null, demo: null, video: null, loom: null, poster: null,
+    panel: "Feedback drafted in the instructor's words, approved before it is published"
+  },
+  {
+    id: "storyarc", featured: true, theme: "teach", context: "Personal project",
+    title: "StoryArc",
+    tagline: "A lesson planner for Singapore secondary school teachers that lays out each lesson as a story in five beats.",
+    ground: "Stories are easier to understand and remember than most other material (Willingham, 2009). StoryArc lays a lesson out as five beats: hook, rising tension, climax, resolution and reflection. It drafts content for each beat as a starting point for the teacher's own plan.",
+    build: "React front end, Node and Express server, PostgreSQL, OpenAI models for text and images.",
+    skills: ["React", "Node / Express", "PostgreSQL", "Prompt design", "Image generation"],
+    repo: "storyarc", demo: null, video: null, loom: null, poster: null,
+    panel: "Each lesson planned as a story in five beats"
+  },
+  {
+    id: "react-agent", theme: "agents", context: "Personal project",
+    title: "ReAct Research Agent",
+    tagline: "A research agent searches the web, reads pages and writes a brief with its sources. This one is built twice: once as a hand-written Python loop and once with a framework.",
+    ground: "Comparing two versions of the same thing helps learners notice what matters in each (contrasting cases, Schwartz & Bransford, 1998). Reading the two side by side shows what a framework gives you and what it takes away.",
+    build: "Plain Python and Google ADK versions, models through OpenRouter, web search through the Brave Search API.",
+    skills: ["Python", "Agent loops", "Google ADK", "Tool calling", "Search API"],
+    repo: "ReAct_Agent", demo: null, video: null, loom: null, poster: null
+  },
+  {
+    id: "council", theme: "agents", context: "Personal project",
+    title: "Roundtable Council",
+    tagline: "A worked example for faculty: a council of six AI agents, a moderator and five specialists, running on Google's Vertex AI Agent Engine. It is deployed with only the access rights a single locked-down project allows.",
+    ground: "Studying a complete worked example is an efficient way to learn a new procedure (Sweller & Cooper, 1985). The repo records the one deployment path that works, the exact access roles it runs under and the pitfalls, so the next person can repeat it.",
+    build: "Google ADK agents on Vertex AI Agent Engine, deployed with one command. For local testing, each specialist can also run as its own server and talk over the A2A protocol.",
+    skills: ["Google ADK", "A2A", "Vertex AI Agent Engine", "IAM", "Deployment"],
+    repo: "adk-council-agent-engine", demo: null, video: null, loom: null, poster: null
+  },
+  {
+    id: "ai-apps", theme: "agents", context: "Personal project",
+    title: "AI Apps: chat and bedtime story",
+    tagline: "Two small apps, a chat and a bedtime-story writer, that make one idea plain: the model does not remember earlier exchanges. The app saves the history for you to read back.",
+    ground: "Many people assume a chatbot remembers them. Using an app where the saved history and what the model sees are kept apart helps replace that belief with an accurate picture (conceptual change, Posner et al., 1982).",
+    build: "FastAPI server, plain HTML and JavaScript front end, PostgreSQL, Gemini, Google sign-in.",
+    skills: ["FastAPI", "Gemini", "PostgreSQL", "Google sign-in", "AI literacy"],
+    repo: "ai-app-bedtimestory", demo: null, video: null, loom: null, poster: null
+  },
+  {
+    id: "sg-health-mcp", theme: "data", context: "Personal project", groundLabel: "Design stance",
+    title: "SG Health & Wellness MCP",
+    tagline: "A read-only connector (an MCP server) that lets AI assistants query Singapore public-health open data.",
+    ground: "Public data helps people only if it is easy to question and hard to misuse. The server offers a fixed list of Ministry of Health and Health Promotion Board datasets from data.gov.sg. It gives information only: it does not diagnose or advise.",
+    build: "TypeScript MCP server over the data.gov.sg API, with a fixed list of allowed datasets, checks on where requests come from, rate limiting and timeouts.",
+    skills: ["TypeScript", "MCP", "Open data", "Rate limiting", "Request controls"],
+    repo: "SG_HEALTH_WELLNESS_MCP", demo: null, video: null, loom: null, poster: null
+  },
+  {
+    id: "singstat", theme: "data", context: "Personal project", groundLabel: "Design stance",
+    title: "SingStat analysis skills",
+    tagline: "Three reusable skills (packaged sets of instructions) for an AI coding agent. Together they take a question about official Singapore statistics from finding the source, through checking, to a report.",
+    ground: "Data literacy includes knowing where a number came from and whether it was checked. The three stages keep choosing the data, checking the analysis and presenting it separate, so a polished report cannot stand in for checked evidence.",
+    build: "Agent skills with nothing to host: instructions and checks packaged for reuse. They work with the SingStat MCP server.",
+    skills: ["Agent skills", "Official statistics", "Validation", "Reporting"],
+    repo: "singstat-data-analysis-skills", demo: null, video: null, loom: null, poster: null
+  },
+  {
+    id: "olist", theme: "data", context: "Group project, SkillsFuture course", groundLabel: "Design stance",
+    title: "Olist seller performance",
+    tagline: "A data pipeline on a public Brazilian e-commerce dataset that ends in a finding: the top 10% of sellers bring in about 67% of sales value.",
+    ground: "Analysis should end in a decision someone can act on. The project carries raw data through tested transformations to one clear finding and a dashboard.",
+    build: "Meltano loading, BigQuery, dbt models with 65 data-quality tests, Dagster to run the steps in order and a Streamlit dashboard, all on Google Cloud.",
+    skills: ["Meltano", "BigQuery", "dbt", "Dagster", "Streamlit"],
+    repo: null, demo: null, video: null, loom: null, poster: null
+  },
+  {
+    id: "railwindow", theme: "data", context: "Hackathon prototype", groundLabel: "Design stance",
+    title: "RailWindow",
+    tagline: "A hackathon prototype for planning railway maintenance windows, tested on made-up maintenance requests. It finds clashes between requests, proposes a schedule, and states plainly what the AI does and where its limits are.",
+    ground: "A planning tool should make its limits plain. RailWindow labels what the solver, the machine learning and the generative assistant each do, and a second person must approve a plan before it can be exported.",
+    build: "FastAPI, React, a CP-SAT constraint solver, Google ADK agents, MCP servers, PostgreSQL, Pinecone with Cohere reranking.",
+    skills: ["Constraint solving", "FastAPI", "React", "MCP", "Google ADK", "PostgreSQL"],
+    repo: null, demo: null, video: null, loom: null, poster: null
+  },
+  {
+    id: "ngeebula", theme: "data", context: "Hackathon entry", groundLabel: "Design stance",
+    title: "Ngeebula",
+    tagline: "A hackathon entry for the NebulaX challenge: a planning screen that fits work into limited railway engineering-access slots and compares three ways to trade off dates against access.",
+    ground: "Built so a planner can compare options and see what changes when capacity at a location is cut. The prototype is not endorsed by any rail operator.",
+    build: "React front end and FastAPI server in one service, with optional Gemini for reading free-text maintenance descriptions. It builds on an original application that the README credits.",
+    skills: ["FastAPI", "React", "Scheduling", "Gemini", "Rapid prototyping"],
+    repo: "ngeebula_ui_ux", demo: null, video: null, loom: null, poster: null
+  }
+];
+
+/* ============================================================
+   Rendering. No need to edit below this line.
+   ============================================================ */
+(function () {
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const themeLabel = Object.fromEntries(THEMES.map(t => [t.id, t.label]));
+
+  function start(draft) {
+    const notes = (draft && draft.notes) || {};
+    const privateRepos = (draft && draft.privateRepos) || {};
+    const held = ((draft && draft.held) || []).map(p => Object.assign({}, p, { held: true }));
+    const all = PROJECTS.concat(held);
+
+    if (draft) {
+      document.getElementById("draft-banner").hidden = false;
+      Object.entries(draft.pageNotes || {}).forEach(([slot, text]) => {
+        const host = document.querySelector('[data-note-slot="' + slot + '"]');
+        if (host) host.append(el("p", "review", text));
+      });
+    }
+
+    function mediaBlock(p) {
+      const hasVideo = Boolean(p.video || p.loom);
+      if (!hasVideo && !p.poster && !p.featured) return null;
+      const box = el("div", "video");
+
+      if (!hasVideo) {
+        const slot = el("div", "slot");
+        const titlePanel = () => slot.append(el("span", "slot-title", p.panel || p.title));
+        if (p.poster) {
+          const img = el("img", "shot");
+          img.src = p.poster;
+          img.alt = "Screenshot of " + p.title;
+          img.width = 1280; img.height = 720;
+          img.loading = "lazy";
+          img.decoding = "async";
+          const note = el("span", "slot-note", "Screenshot");
+          img.addEventListener("error", () => { img.remove(); note.remove(); slot.classList.remove("has-shot"); titlePanel(); });
+          slot.classList.add("has-shot");
+          slot.append(img, note);
+        } else {
+          titlePanel();
+        }
+        box.append(slot);
+        return box;
+      }
+
+      const btn = el("button", "play");
+      btn.type = "button";
+      btn.setAttribute("aria-label", "Play the video walkthrough of " + p.title);
+      if (p.poster) btn.style.backgroundImage = "linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.45)), url('" + encodeURI(p.poster) + "')";
+      btn.append(el("span", "ring"));
+      if (!p.poster) btn.append(el("span", "slot-title", p.panel || p.title));
+      btn.append(el("span", "slot-note", "Watch the walkthrough"));
+      btn.addEventListener("click", () => {
+        const f = document.createElement("iframe");
+        f.src = p.loom
+          ? "https://www.loom.com/embed/" + encodeURIComponent(p.loom) + "?autoplay=1"
+          : "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(p.video) + "?autoplay=1&rel=0";
+        f.title = p.title + " walkthrough";
+        f.allow = "accelerometer; autoplay; encrypted-media; fullscreen; picture-in-picture";
+        f.allowFullscreen = true;
+        box.replaceChildren(f);
+        f.focus();
+      });
+      box.append(btn);
+      return box;
+    }
+
+    function card(p) {
+      const a = el("article", "card" + (p.held ? " held" : ""));
+      a.dataset.theme = p.theme;
+      a.id = p.id;
+      const media = mediaBlock(p);
+      if (media) a.append(media); else a.classList.add("compact");
+
+      const body = el("div", "body");
+      const meta = el("div", "meta");
+      meta.append(el("span", "dot"), el("span", null, themeLabel[p.theme]));
+      if (p.context) meta.append(el("span", "sep", "/"), el("span", null, p.context));
+      body.append(meta, el("h3", null, p.title), el("p", "tagline", p.tagline));
+
+      const dl = el("dl", "pair");
+      const d1 = el("div"); d1.append(el("dt", null, p.groundLabel || "Learning science"), el("dd", null, p.ground));
+      const d2 = el("div"); d2.append(el("dt", null, "How it is built"), el("dd", null, p.build));
+      dl.append(d1, d2);
+      body.append(dl);
+
+      const ul = el("ul", "skills");
+      ul.setAttribute("aria-label", "Technical skills");
+      p.skills.forEach(s => ul.append(el("li", null, s)));
+      body.append(ul);
+
+      const note = p.note || notes[p.id];
+      if (draft && note) {
+        const r = el("p", "review");
+        r.append(el("b", null, "Review note: "), document.createTextNode(note));
+        body.append(r);
+      }
+
+      const links = el("div", "links");
+      const priv = draft && (p.privateRepo || privateRepos[p.id]);
+      if (p.repo) {
+        const g = el("a", null, "Code on GitHub");
+        g.href = "https://github.com/" + GITHUB_USER + "/" + encodeURIComponent(p.repo);
+        g.rel = "noopener";
+        g.setAttribute("aria-label", "Code for " + p.title + " on GitHub");
+        links.append(g);
+      } else if (priv) {
+        const g = el("a", null, "Private repo: " + priv);
+        g.href = "https://github.com/" + GITHUB_USER + "/" + encodeURIComponent(priv);
+        g.rel = "noopener";
+        links.append(g);
+      } else {
+        links.append(el("span", "muted", "The code is in a private repository"));
+      }
+      if (p.demo) { const d = el("a", null, "Live demo"); d.href = p.demo; d.rel = "noopener"; links.append(d); }
+      body.append(links);
+      a.append(body);
+      return a;
+    }
+
+    const cards = document.getElementById("cards");
+    const filters = document.getElementById("filters");
+    const count = document.getElementById("count");
+    let current = all.some(p => p.featured) ? "featured" : "all";
+
+    function draw() {
+      const shown = all.filter(p => current === "all" || (current === "featured" ? p.featured : p.theme === current));
+      cards.replaceChildren(...shown.map(card));
+      filters.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.theme === current)));
+      count.textContent = "Showing " + shown.length + " of " + all.length + " projects";
+    }
+
+    const used = new Set(all.map(p => p.theme));
+    [{ id: "featured", label: "Featured" }, { id: "all", label: "All projects" }, ...THEMES.filter(t => used.has(t.id))].forEach(t => {
+      const b = el("button", "chip", t.label);
+      b.type = "button";
+      b.dataset.theme = t.id;
+      b.addEventListener("click", () => { current = t.id; draw(); });
+      filters.append(b);
+    });
+    draw();
+
+    /* Open a card linked by address, e.g. /#kota, even when it is not in the featured set */
+    const wanted = location.hash.slice(1);
+    if (wanted && all.some(p => p.id === wanted)) {
+      if (!document.getElementById(wanted)) { current = "all"; draw(); }
+      const target = document.getElementById(wanted);
+      if (target) target.scrollIntoView();
+    }
+  }
+
+  /* Private notes load only on this computer, never on the public site.
+     Add ?public to the address to preview the page as visitors see it. */
+  const local = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  const wantPublic = new URLSearchParams(location.search).has("public");
+  if (local && !wantPublic) {
+    const s = document.createElement("script");
+    s.src = "_private/draft.js";
+    s.onload = () => start(window.PORTFOLIO_DRAFT || null);
+    s.onerror = () => start(null);
+    document.head.append(s);
+  } else {
+    start(null);
+  }
+})();
+</script>
+</body>
+</html>
