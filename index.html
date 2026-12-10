@@ -218,6 +218,21 @@
   .story .year { font-family: var(--serif); font-size: 1.6rem; display: block; margin-bottom: 4px; }
   .story p { margin: 0; color: var(--ink-2); font-size: 0.98rem; }
 
+  /* Pipeline */
+  .ship { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 36px; }
+  .ship li { border-top: 2px solid var(--ink); padding-top: 16px; }
+  .ship .num { font-family: var(--serif); color: var(--accent); font-size: 0.95rem; margin-bottom: 8px; display: block; }
+  .ship h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  .ship p { margin: 0 0 10px; color: var(--ink-2); font-size: 0.98rem; }
+  .ship .why { font-size: 0.95rem; margin: 0; }
+  .ship .why b { display: block; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
+  .ship-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 44px; }
+  .ship-notes .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+  .ship-notes h3 { font-size: 1.1rem; margin-bottom: 10px; }
+  .ship-notes p { margin: 0 0 12px; color: var(--ink-2); font-size: 0.95rem; }
+  .ship-notes p:last-child { margin-bottom: 0; }
+  .ship-links { display: flex; gap: 8px 22px; flex-wrap: wrap; margin: 30px 0 0; font-weight: 600; font-size: 0.95rem; }
+
   /* About */
   .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; margin-top: 22px; }
   .about p { margin: 0 0 16px; color: var(--ink-2); }
@@ -236,6 +251,8 @@
     .story .step { padding: 0 0 22px 22px; }
     .story .step::before { top: 8px; left: -8px; }
     .about { grid-template-columns: 1fr; gap: 28px; }
+    .ship { grid-template-columns: 1fr; gap: 26px; }
+    .ship-notes { grid-template-columns: 1fr; gap: 20px; margin-top: 34px; }
     .hero { padding: 32px 0 52px; }
     section.block { padding-top: 56px; }
   }
@@ -267,6 +284,7 @@
     <nav class="nav" aria-label="Sections">
       <a href="#projects">Projects</a>
       <a href="#story">Oral Coach story</a>
+      <a href="#pipeline">How changes ship</a>
       <a href="#about">About</a>
       <a href="https://github.com/simonraj79" rel="noopener">GitHub</a>
     </nav>
@@ -310,7 +328,7 @@
     <div class="wrap">
       <p class="eyebrow">Projects</p>
       <h2>What I have built</h2>
-      <p class="intro">Start with the featured projects. Each card states the problem, the thinking behind the design and how it is built. Where the code is public, the card links to it. The live services are switched off between showings to keep costs down, so the cards show screenshots for now. Short videos will follow.</p>
+      <p class="intro">Start with the featured projects. Each card states the problem, the thinking behind the design and how it is built. Where the code is public, the card links to it. Most of the live services are switched off between showings to keep costs down, so the cards show screenshots for now. One, AI Apps, runs on free plans and stays on. Short videos will follow.</p>
       <div class="filters" id="filters" role="group" aria-label="Filter projects by theme"></div>
       <p class="count" id="count" aria-live="polite"></p>
       <div class="cards" id="cards"></div>
@@ -332,6 +350,76 @@
     </div>
   </section>
 
+  <section class="block" id="pipeline">
+    <div class="wrap">
+      <p class="eyebrow">Engineering practice</p>
+      <h2>How a change reaches the live site</h2>
+      <p class="intro">Building a tool is half the work. The other half is changing it safely once people use it. On <a href="#ai-apps">AI Apps</a>, no change goes straight to the live site. Each one takes the same six steps, and a machine checks it before I do. Engineers call this CI/CD: every change is tested before it joins the main code, and once it is merged it is published without anyone doing it by hand.</p>
+      <ol class="ship">
+        <li>
+          <span class="num" aria-hidden="true">01</span>
+          <h3>Issue</h3>
+          <p>The change is written down first: what is wrong, and what &ldquo;done&rdquo; looks like.</p>
+          <p class="why"><b>Why</b>It settles the aim before any code is written, and it leaves a record of the reason.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">02</span>
+          <h3>Branch</h3>
+          <p>The work is done on a branch, a separate copy of the code. An AI coding assistant, Claude, drafts most of the changes.</p>
+          <p class="why"><b>Why</b>The live site is built from the main code. Work on a branch cannot break it.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">03</span>
+          <h3>Pull request</h3>
+          <p>The branch is offered for merging, with a plain account of what changed and how it was tested.</p>
+          <p class="why"><b>Why</b>The whole change sits in one place to be read, with the test results beside it.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">04</span>
+          <h3>Automatic checks</h3>
+          <p>Three checks run by themselves on GitHub Actions: one reads the Python for mistakes, one runs 27 unit tests, and one checks the HTML. Vercel builds a preview copy of the site.</p>
+          <p class="why"><b>Why</b>A machine tests every change in the same way every time. People forget steps when they are busy.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">05</span>
+          <h3>Review and merge</h3>
+          <p>I read the change, open the preview and press Merge. GitHub blocks the merge until all three checks pass.</p>
+          <p class="why"><b>Why</b>The checks show that a change is sound. Only a person can say that it is wanted.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">06</span>
+          <h3>Release</h3>
+          <p>Vercel publishes the pages and the server within a minute, and the branch is deleted. I then sign in on the live site and make one story.</p>
+          <p class="why"><b>Why</b>Publishing by hand is where steps get missed. The same build runs every time.</p>
+        </li>
+      </ol>
+      <div class="ship-notes">
+        <div class="panel">
+          <h3>Why I added it</h3>
+          <p>The app had no tests. A change went from my laptop to the live site with nothing in between. That will do for a prototype. It will not do for a tool that people rely on.</p>
+          <p>It is also the second principle on this page, applied to code. The assistant may write and the checks may test, but a person decides.</p>
+          <p>It costs nothing to run. GitHub does not charge for checks on public code, and the app runs on the free plans of Vercel, Neon and Gemini.</p>
+        </div>
+        <div class="panel">
+          <h3>What it has caught</h3>
+          <p>On its first run, the HTML check found three faults in pages that had looked fine: two buttons and a label that browsers and screen readers could misread.</p>
+          <p>On the second run, the app moved to a new host. The preview copy showed that the server stopped at a missing setting, and that it ran in Washington while its database was in Singapore. Both were put right before the merge.</p>
+        </div>
+        <div class="panel">
+          <h3>What it does not do yet</h3>
+          <p>Sign-in cannot be tried on a preview copy, because Google accepts sign-in only from the live address. So a fault in sign-in would first be seen on the live site.</p>
+          <p>For now I test the live site by hand after each release, and Vercel can put the last good version back in one step. The next addition is a set of tests in which a stand-in takes Google&rsquo;s place.</p>
+        </div>
+      </div>
+      <p class="ship-links">
+        <a href="https://github.com/simonraj79/ai-app-bedtimestory#how-a-change-ships" rel="noopener">The pipeline in the README</a>
+        <a href="https://github.com/simonraj79/ai-app-bedtimestory/blob/master/.github/workflows/ci.yml" rel="noopener">The checks file</a>
+        <a href="https://github.com/simonraj79/ai-app-bedtimestory/pull/2" rel="noopener">First run: pull request 2</a>
+        <a href="https://github.com/simonraj79/ai-app-bedtimestory/pull/4" rel="noopener">Second run: pull request 4</a>
+      </p>
+    </div>
+  </section>
+
   <section class="block" id="about">
     <div class="wrap">
       <p class="eyebrow">About</p>
@@ -350,6 +438,7 @@
             <li>Learning management systems: Blackboard Learn, the LTI 1.3 standard, sending marks back to the gradebook</li>
             <li>AI engineering: speech, search over documents with citations, multi-agent systems, MCP servers</li>
             <li>Web and data: Python, FastAPI, React, SvelteKit, PostgreSQL, dbt, BigQuery</li>
+            <li>Shipping: automatic checks on GitHub Actions, review by pull request, automatic releases on Vercel</li>
           </ul>
         </aside>
       </div>
@@ -390,6 +479,7 @@ const THEMES = [
    panel       short line shown in place of a screenshot on a featured card that has none
    repo        name of a PUBLIC repository under GITHUB_USER, or null
    demo        live demo URL, or null
+   more        optional extra link, e.g. { label: "How changes ship", href: "#pipeline" }
    groundLabel heading for the rationale; defaults to "Learning science"            */
 const PROJECTS = [
   {
@@ -476,13 +566,14 @@ const PROJECTS = [
     repo: "adk-council-agent-engine", demo: null, video: null, loom: null, poster: null
   },
   {
-    id: "ai-apps", theme: "agents", context: "Personal project",
+    id: "ai-apps", featured: true, theme: "agents", context: "Personal project",
     title: "AI Apps: chat and bedtime story",
     tagline: "Two small apps, a chat and a bedtime-story writer, that make one idea plain: the model does not remember earlier exchanges. The app saves the history for you to read back.",
     ground: "Many people assume a chatbot remembers them. Using an app where the saved history and what the model sees are kept apart helps replace that belief with an accurate picture (conceptual change, Posner et al., 1982).",
-    build: "FastAPI server, plain HTML and JavaScript front end, PostgreSQL, Gemini, Google sign-in.",
-    skills: ["FastAPI", "Gemini", "PostgreSQL", "Google sign-in", "AI literacy"],
-    repo: "ai-app-bedtimestory", demo: null, video: null, loom: null, poster: null
+    build: "FastAPI server and plain HTML and JavaScript pages, both hosted on Vercel. The records are kept in Neon Postgres, the model is Gemini, and people sign in with Google. All of it runs on free plans. Every change passes three automatic checks and a review before it is published.",
+    skills: ["FastAPI", "Gemini", "PostgreSQL", "Google sign-in", "GitHub Actions", "CI/CD", "Vercel", "AI literacy"],
+    repo: "ai-app-bedtimestory", demo: "https://ai-app-bedtimestory.vercel.app", video: null, loom: null, poster: "media/ai-apps.jpg",
+    more: { label: "How changes ship", href: "#pipeline" }
   },
   {
     id: "sg-health-mcp", theme: "data", context: "Personal project", groundLabel: "Design stance",
@@ -653,6 +744,7 @@ const PROJECTS = [
         links.append(el("span", "muted", "The code is in a private repository"));
       }
       if (p.demo) { const d = el("a", null, "Live demo"); d.href = p.demo; d.rel = "noopener"; links.append(d); }
+      if (p.more) { const m = el("a", null, p.more.label); m.href = p.more.href; links.append(m); }
       body.append(links);
       a.append(body);
       return a;

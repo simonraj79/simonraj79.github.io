@@ -19,6 +19,8 @@ It is a single static page, `index.html`. There is no build step and nothing to 
 
 The projects sit in one list, `PROJECTS`, in the `EDIT HERE` block near the bottom of `index.html`. Each entry has a title, a one-line statement of the learning problem, a paragraph on the learning science, a paragraph on how it is built, a list of skills, and optional links.
 
+The section "How a change reaches the live site" is plain HTML further up the same file, under `id="pipeline"`. It describes the pipeline on the AI Apps project. Edit the words there directly.
+
 To add a video walkthrough:
 
 1. Upload the video to YouTube (Unlisted or Public) or to Loom.
