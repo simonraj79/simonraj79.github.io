@@ -377,13 +377,13 @@
         <li>
           <span class="num" aria-hidden="true">04</span>
           <h3>Automatic checks</h3>
-          <p>Three checks run by themselves on GitHub Actions: one reads the Python for mistakes, one runs 27 unit tests, and one checks the HTML. Vercel builds a preview copy of the site.</p>
+          <p>Four checks run by themselves on GitHub Actions. One reads the Python for mistakes, one runs 27 unit tests, and one checks the HTML. The fourth runs 43 tests of sign-in and of what lies behind it, with a stand-in in Google&rsquo;s place. Vercel builds a preview copy of the site.</p>
           <p class="why"><b>Why</b>A machine tests every change in the same way every time. People forget steps when they are busy.</p>
         </li>
         <li>
           <span class="num" aria-hidden="true">05</span>
           <h3>Review and merge</h3>
-          <p>I read the change, open the preview and press Merge. GitHub blocks the merge until all three checks pass.</p>
+          <p>I read the change, open the preview and press Merge. GitHub blocks the merge until the checks pass.</p>
           <p class="why"><b>Why</b>The checks show that a change is sound. Only a person can say that it is wanted.</p>
         </li>
         <li>
@@ -404,11 +404,12 @@
           <h3>What it has caught</h3>
           <p>On its first run, the HTML check found three faults in pages that had looked fine: two buttons and a label that browsers and screen readers could misread.</p>
           <p>On the second run, the app moved to a new host. The preview copy showed that the server stopped at a missing setting, and that it ran in Washington while its database was in Singapore. Both were put right before the merge.</p>
+          <p>The third run added the tests of sign-in. They found no fault. Their worth is in what they now guard: each was shown to fail when the rule it guards was taken out.</p>
         </div>
         <div class="panel">
           <h3>What it does not do yet</h3>
-          <p>Sign-in cannot be tried on a preview copy, because Google accepts sign-in only from the live address. So a fault in sign-in would first be seen on the live site.</p>
-          <p>For now I test the live site by hand after each release, and Vercel can put the last good version back in one step. The next addition is a set of tests in which a stand-in takes Google&rsquo;s place.</p>
+          <p>Google accepts sign-in only from the live address, so the real sign-in button cannot be tried on a preview copy. The checks test the app&rsquo;s own rules with a stand-in: who is let in, and who may read what. They cannot test Google&rsquo;s side.</p>
+          <p>So I still sign in on the live site by hand after each release, and Vercel can put the last good version back in one step. A staging copy at a fixed address would close the gap. It is not built yet.</p>
         </div>
       </div>
       <p class="ship-links">
@@ -416,6 +417,7 @@
         <a href="https://github.com/simonraj79/ai-app-bedtimestory/blob/master/.github/workflows/ci.yml" rel="noopener">The checks file</a>
         <a href="https://github.com/simonraj79/ai-app-bedtimestory/pull/2" rel="noopener">First run: pull request 2</a>
         <a href="https://github.com/simonraj79/ai-app-bedtimestory/pull/4" rel="noopener">Second run: pull request 4</a>
+        <a href="https://github.com/simonraj79/ai-app-bedtimestory/pull/8" rel="noopener">Third run: pull request 8</a>
       </p>
     </div>
   </section>
@@ -570,7 +572,7 @@ const PROJECTS = [
     title: "AI Apps: chat and bedtime story",
     tagline: "Two small apps, a chat and a bedtime-story writer, that make one idea plain: the model does not remember earlier exchanges. The app saves the history for you to read back.",
     ground: "Many people assume a chatbot remembers them. Using an app where the saved history and what the model sees are kept apart helps replace that belief with an accurate picture (conceptual change, Posner et al., 1982).",
-    build: "FastAPI server and plain HTML and JavaScript pages, both hosted on Vercel. The records are kept in Neon Postgres, the model is Gemini, and people sign in with Google. All of it runs on free plans. Every change passes three automatic checks and a review before it is published.",
+    build: "FastAPI server and plain HTML and JavaScript pages, both hosted on Vercel. The records are kept in Neon Postgres, the model is Gemini, and people sign in with Google. All of it runs on free plans. Every change passes four automatic checks and a review before it is published.",
     skills: ["FastAPI", "Gemini", "PostgreSQL", "Google sign-in", "GitHub Actions", "CI/CD", "Vercel", "AI literacy"],
     repo: "ai-app-bedtimestory", demo: "https://ai-app-bedtimestory.vercel.app", video: null, loom: null, poster: "media/ai-apps.jpg",
     more: { label: "How changes ship", href: "#pipeline" }
