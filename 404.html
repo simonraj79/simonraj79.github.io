@@ -5,21 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Simon Raj</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a1128">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Sora:wght@700&display=swap" rel="stylesheet">
 <style>
-  :root { --paper: #faf7f1; --ink: #1d1c1a; --ink-2: #55524c; --accent: #0e5a5a; --accent-ink: #ffffff; }
-  @media (prefers-color-scheme: dark) { :root { --paper: #131514; --ink: #ece9e2; --ink-2: #b9b5ac; --accent: #7fd1c8; --accent-ink: #0c1f1e; } }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--paper); color: var(--ink);
+  :root { --sheet: #0a1128; --ink: #eaf0ff; --ink-2: #aebadb; --signal: #6fe3ff; --human: #ffb454; --line: rgba(140, 190, 255, 0.09); }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; color: var(--ink);
+         background-color: var(--sheet);
+         background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+         background-size: 32px 32px;
          font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 17px; line-height: 1.6; }
-  main { max-width: 34rem; padding: 32px 24px; }
-  h1 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 2.2rem; line-height: 1.15; margin: 0 0 12px; }
-  p { color: var(--ink-2); margin: 0 0 24px; }
-  a.btn { display: inline-block; padding: 12px 20px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
-  a.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  main { max-width: 36rem; padding: 32px 24px; }
+  .label { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--human); margin: 0 0 14px; }
+  h1 { font-family: "Sora", system-ui, sans-serif; font-weight: 700; font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 14px; text-wrap: balance; }
+  p { color: var(--ink-2); margin: 0 0 26px; }
+  a.btn { display: inline-block; padding: 12px 20px; border-radius: 8px; background: var(--signal); color: #06122b; font-weight: 600; text-decoration: none; }
+  a.btn:hover { background: #9aecff; }
+  a.btn:focus-visible { outline: 3px solid var(--human); outline-offset: 3px; }
 </style>
 </head>
 <body>
 <main>
+  <p class="label">Error 404</p>
   <h1>This page does not exist.</h1>
   <p>The address may be mistyped, or the page may have moved. The portfolio is a single page, so everything is on the home page.</p>
   <a class="btn" href="/">Go to the portfolio</a>
