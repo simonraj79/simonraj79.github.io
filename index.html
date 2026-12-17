@@ -561,8 +561,8 @@
 
   <div class="titleblock" aria-label="The portfolio in figures">
     <div class="wrap">
-      <div class="cell"><span class="k">Projects</span><span class="v" id="stat-projects">15</span></div>
-      <div class="cell"><span class="k">Featured</span><span class="v" id="stat-featured">8</span></div>
+      <div class="cell"><span class="k">Projects</span><span class="v" id="stat-projects">16</span></div>
+      <div class="cell"><span class="k">Featured</span><span class="v" id="stat-featured">9</span></div>
       <div class="cell"><span class="k">With public code</span><span class="v" id="stat-repos">9</span></div>
       <div class="cell"><span class="k">First prototype</span><span class="v">2023</span></div>
     </div>
@@ -594,7 +594,7 @@
     <div class="wrap">
       <p class="eyebrow">Projects</p>
       <h2>What I have built</h2>
-      <p class="intro">Start with the featured projects. Each card states the problem, the thinking behind the design and how it is built. Where the code is public, the card links to it. Most of the live services are switched off between showings to keep costs down, so the cards show screenshots for now. One, AI Apps, runs on free plans and stays on. Short videos will follow.</p>
+      <p class="intro">Start with the featured projects. Each card states the problem, the thinking behind the design and how it is built. Where the code is public, the card links to it. Most of the live services are switched off between showings to keep costs down, so the cards show screenshots for now. Two stay on and can be tried now: AI Apps and Skills Gap Navigator. Short videos will follow.</p>
       <div class="filters" id="filters" role="group" aria-label="Filter projects by theme"></div>
       <p class="count" id="count" aria-live="polite"></p>
       <div class="cards" id="cards"></div>
@@ -785,6 +785,16 @@ const PROJECTS = [
     build: "CrewAI agents, FastAPI server, Vue 3 canvas, Google sign-in through Better Auth, PostgreSQL, Pinecone, models through OpenRouter and Langfuse tracing. Each workflow is priced before it runs, and automated tests run on GitHub Actions.",
     skills: ["CrewAI", "Multi-agent design", "Vue 3", "FastAPI", "Tracing", "Automated tests", "Cost limits"],
     repo: "multi_agent_crewai_startup_advisor", demo: null, video: null, loom: null, poster: "media/crewstudio.jpg"
+  },
+  {
+    id: "skills-gap-navigator", featured: true, theme: "skills", context: "Independent project",
+    title: "Skills Gap Navigator",
+    tagline: "A working adult in Singapore gives a CV and picks a target job. The navigator names the skills still missing and a short list of courses that teach them, using the national Skills Framework.",
+    ground: "Adults take up learning that solves a problem they have now, and they want to direct it themselves (Knowles, 1984). \"Change career\" is too vague a goal to act on. The navigator turns it into a named gap and a short list of named courses, because people act on goals that are specific (Locke & Latham, 2002). Each suggestion shows its reason. The site also states its limits: it works from the person's own account of their work, and it does not predict who will get a job.",
+    build: "A similarity search finds the job roles nearest the CV, the gap is worked out by comparing official skill names, and courses are picked so that each adds skills not yet covered. These steps give the same answer every time. An OpenAI model reads the CV once names and contact details are stripped out. FastAPI server and SvelteKit website on Vercel, PostgreSQL on Neon, Pinecone search. Every release is scored on 78 made-up CVs and must pass set thresholds before it goes live. In December 2026 the true job was among the five offered for 97% of them, and 83% of the top five courses were judged on target.",
+    skills: ["FastAPI", "SvelteKit", "PostgreSQL", "Pinecone", "Text embeddings", "Course selection by set cover", "Benchmark with release gates", "GitHub Actions", "Vercel"],
+    repo: null, demo: "https://skills-gap-navigator-sigma.vercel.app", video: null, loom: null, poster: "media/skills-gap-navigator.jpg",
+    more: { label: "How accurate it is", href: "https://skills-gap-navigator-sigma.vercel.app/about" }
   },
   {
     id: "skillbridge", featured: true, theme: "skills", context: "Group project, SkillsFuture course",
